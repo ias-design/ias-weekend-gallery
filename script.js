@@ -6,12 +6,12 @@ const galleries = {
   greece2026:     { folder: 'photos/greece2026',     count: 280, fullFolder: 'photos/greece2026/full' },
 
   // Montreux photos live in a second repo (ias-design/ias-gallery-montreux2026) to stay under GitHub's 1 GB limit.
-  // Photos are numbered by folder: folder 1 = 1001, 1002 ...; folder 5 = 5001 ...; 13 = the two closing shots.
+  // Photos are numbered by folder: room shots (folder 0) = 1-13, folder 1 = 1001, 1002 ...; folder 5 = 5001 ...; 13 = the two closing shots.
   // To add photos to a folder: upload the next numbers and raise that folder's count below.
   montreux2026: {
     folder:     'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026',
     fullFolder: 'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026/full',
-    sections: { 1: 22, 2: 23, 3: 16, 4: 29, 5: 16, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, 13: 2 }
+    sections: { 0: 13, 1: 22, 2: 23, 3: 16, 4: 29, 5: 16, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, 13: 2 }
   }
 };
 
