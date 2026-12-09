@@ -8,10 +8,11 @@ const galleries = {
   // Montreux photos live in a second repo (ias-design/ias-gallery-montreux2026) to stay under GitHub's 1 GB limit.
   // Photos are numbered by folder: room shots (folder 0) = 1-13, folder 1 = 1001, 1002 ...; folder 5 = 5001 ...; 13 = the two closing shots.
   // To add photos to a folder: upload the next numbers and raise that folder's count below.
+  // Named photos (a list in quotes) are shown at that position: '-1' = very first, '12.5' = just before the closing shots.
   montreux2026: {
     folder:     'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026',
     fullFolder: 'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026/full',
-    sections: { 0: 13, 1: 22, 2: 23, 3: 16, 4: 29, 5: 16, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, 13: 2 }
+    sections: { '-1': ['first'], 0: 13, 1: 22, 2: 23, 3: 16, 4: 29, 5: 26, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, '12.5': ['extra1', 'extra2'], 13: 2 }
   }
 };
 
@@ -90,7 +91,9 @@ function showGallery(id) {
   var names = [];
   if (cfg.sections) {
     Object.keys(cfg.sections).map(Number).sort(function(a, b) { return a - b; }).forEach(function(sec) {
-      for (var j = 1; j <= cfg.sections[sec]; j++) names.push(String(sec * 1000 + j));
+      var v = cfg.sections[sec];
+      if (Array.isArray(v)) { v.forEach(function(n) { names.push(String(n)); }); return; }
+      for (var j = 1; j <= v; j++) names.push(String(sec * 1000 + j));
     });
   } else {
     for (var k = 1; k <= cfg.count; k++) names.push(String(k).padStart(3, '0'));
