@@ -3,7 +3,16 @@ const galleries = {
   austria2024:    { folder: 'photos/austria2024',    count: 42, fullFolder: 'photos/austria2024/full' },
   portugal2025:   { folder: 'photos/portugal2025',   count: 62, fullFolder: 'photos/portugal2025/full' },
   switzerland2025:{ folder: 'photos/switzerland2025',count: 66, fullFolder: 'photos/switzerland2025/full' },
-  greece2026:     { folder: 'photos/greece2026',     count: 280, fullFolder: 'photos/greece2026/full' }
+  greece2026:     { folder: 'photos/greece2026',     count: 280, fullFolder: 'photos/greece2026/full' },
+
+  // Montreux photos live in a second repo (ias-design/ias-gallery-montreux2026) to stay under GitHub's 1 GB limit.
+  // Photos are numbered by folder: folder 1 = 1001, 1002 ...; folder 5 = 5001 ...; 13 = the two closing shots.
+  // To add photos to a folder: upload the next numbers and raise that folder's count below.
+  montreux2026: {
+    folder:     'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026',
+    fullFolder: 'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026/full',
+    sections: { 1: 22, 2: 23, 3: 16, 4: 29, 5: 16, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, 13: 2 }
+  }
 };
 
 const PASSWORD = 'ias-weekends';
@@ -72,13 +81,23 @@ function showGallery(id) {
 
   section.style.display = 'block';
 
-  if (grid.dataset.loaded === '1') return;
+  if (grid.dataset.loaded === '1') { lightboxPhotos = cfg.photos; return; }
   grid.dataset.loaded = '1';
 
   lightboxPhotos = [];
+  cfg.photos = lightboxPhotos;
 
-  for (var i = 1; i <= cfg.count; i++) {
-    var num    = String(i).padStart(3, '0');
+  var names = [];
+  if (cfg.sections) {
+    Object.keys(cfg.sections).map(Number).sort(function(a, b) { return a - b; }).forEach(function(sec) {
+      for (var j = 1; j <= cfg.sections[sec]; j++) names.push(String(sec * 1000 + j));
+    });
+  } else {
+    for (var k = 1; k <= cfg.count; k++) names.push(String(k).padStart(3, '0'));
+  }
+
+  for (var i = 1; i <= names.length; i++) {
+    var num    = names[i - 1];
     var imgSrc = cfg.folder + '/' + num + '.jpg';
     var dlHref = (cfg.fullFolder ? cfg.fullFolder : cfg.folder) + '/' + num + '.jpg';
 
