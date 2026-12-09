@@ -1,4 +1,4 @@
-// IAS Weekends Gallery - v2
+// IAS Weekends Gallery - v2 (updated 9 Dec 2026)
 const galleries = {
   austria2024:    { folder: 'photos/austria2024',    count: 42, fullFolder: 'photos/austria2024/full' },
   portugal2025:   { folder: 'photos/portugal2025',   count: 62, fullFolder: 'photos/portugal2025/full' },
