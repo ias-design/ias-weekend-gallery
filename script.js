@@ -1,4 +1,4 @@
-// IAS Weekends Gallery - v2 (updated 9 Dec 2026)
+// IAS Weekends Gallery - v2 (updated 10 Dec 2026)
 const galleries = {
   austria2024:    { folder: 'photos/austria2024',    count: 42, fullFolder: 'photos/austria2024/full' },
   portugal2025:   { folder: 'photos/portugal2025',   count: 62, fullFolder: 'photos/portugal2025/full' },
@@ -12,7 +12,8 @@ const galleries = {
   montreux2026: {
     folder:     'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026',
     fullFolder: 'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026/full',
-    sections: { '-1': ['first'], 0: 13, 1: 22, 2: 23, 3: 16, 4: 29, 5: 26, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, '12.5': ['extra1', 'extra2'], 13: 2 }
+    sections: { '-1': ['first'], 0: 13, 1: 22, 2: 23, 3: 16, 4: 29, 5: 26, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, '12.5': ['extra1', 'extra2'], 13: 2 },
+    skip: ['4003']   // photos taken out of the gallery
   }
 };
 
@@ -98,6 +99,7 @@ function showGallery(id) {
   } else {
     for (var k = 1; k <= cfg.count; k++) names.push(String(k).padStart(3, '0'));
   }
+  if (cfg.skip) names = names.filter(function(n) { return cfg.skip.indexOf(n) === -1; });
 
   for (var i = 1; i <= names.length; i++) {
     var num    = names[i - 1];
