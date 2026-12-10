@@ -8,11 +8,13 @@ const galleries = {
   // Montreux photos live in a second repo (ias-design/ias-gallery-montreux2026) to stay under GitHub's 1 GB limit.
   // Photos are numbered by folder: room shots (folder 0) = 1-13, folder 1 = 1001, 1002 ...; folder 5 = 5001 ...; 13 = the two closing shots.
   // To add photos to a folder: upload the next numbers and raise that folder's count below.
-  // Named photos (a list in quotes) are shown at that position: '-1' = very first, '12.5' = just before the closing shots.
+  // A list in quotes sets the exact order for that position (folder 5 has later additions slotted in by time): '-1' = very first, '12.5' = just before the closing shots.
   montreux2026: {
     folder:     'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026',
     fullFolder: 'https://ias-design.github.io/ias-gallery-montreux2026/montreux2026/full',
-    sections: { '-1': ['first'], 0: 13, 1: 22, 2: 23, 3: 16, 4: 29, 5: 26, 6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, '12.5': ['extra1', 'extra2'], 13: 2 },
+    sections: { '-1': ['first'], 0: 13, 1: 22, 2: 23, 3: 16, 4: 29,
+      5: ['5001', '5002', '5003', '5004', '5005', '5006', '5007', '5008', '5009', '5010', '5011', '5012', '5027', '5013', '5014', '5015', '5016', '5017', '5018', '5019', '5020', '5021', '5022', '5023', '5024', '5025', '5026', '5028', '5029'],
+      6: 20, 7: 9, 8: 8, 9: 47, 10: 46, 11: 42, 12: 44, '12.5': ['extra1', 'extra2'], 13: 2 },
     skip: ['4003']   // photos taken out of the gallery
   }
 };
